@@ -45,3 +45,6 @@ mise.toml
 
 # Migration journal (local, not versioned)
 suivi_migration.md
+
+# Vitest output
+/.vitest/
