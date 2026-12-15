@@ -6,12 +6,12 @@ The **Olympic Participation Tracker** is an application designed to record and a
 
 ## Technical Context
 
-The application is built using **Angular 14.1** and relies on **npm** for package management. Angular offers a powerful framework for creating dynamic web applications, and npm simplifies the process of managing dependencies and scripts.
+The application is built using **Angular 22** and relies on **npm** for package management. Angular offers a powerful framework for creating dynamic web applications, and npm simplifies the process of managing dependencies and scripts.
 
 Summary:
 
-- **NodeJS**: Tested with version 20.11.0
-- **NPM**: Tested with version 10.2.4
+- **NodeJS**: Tested with version 22.23.2 (Angular 22 requires `>=22.22.3`)
+- **NPM**: Tested with version 10.9.8
 - **NGINX**: Tested with version 1.27
 
 ## Getting Started
@@ -30,7 +30,7 @@ Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The appli
 
 ### Build
 
-Run `npm run build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run `npm run build` to build the project. The build artifacts will be stored in the `dist/olympic-games-starter/browser/` directory.
 
 ### Test
 
@@ -40,7 +40,7 @@ To run tests and ensure the application's functionality, use the following comma
 npm test
 ```
 
-Our test suite covers critical components, ensuring stability and reliability.
+This runs the unit tests with the Angular unit-test builder (Vitest) in non-watch mode (`ng test --no-watch`). Our test suite covers critical components, ensuring stability and reliability.
 
 ### Packaging
 
@@ -54,7 +54,7 @@ This will create a distributable package containing the compiled code and necess
 
 ### Deploy on nginx
 
-The `Dockerfile` is a multi-stage build: the application is built inside the image with Node 20, then served by nginx. You can use the nginx config located in the `nginx` folder; it configures the root application folder as `/app`. A `.dockerignore` file keeps `node_modules`, `dist`, caches and `.git` out of the build context.
+The `Dockerfile` is a multi-stage build: the application is built inside the image with Node 22, then served by nginx. You can use the nginx config located in the `nginx` folder; it configures the root application folder as `/app`. A `.dockerignore` file keeps `node_modules`, `dist`, caches and `.git` out of the build context.
 
 Build the image (the Angular build is performed during `docker build`, no local build needed):
 
@@ -95,7 +95,7 @@ docker builder prune
 ps aux | grep '[d]ocker build'
 
 # Pre-pull the base images
-docker pull node:20-alpine
+docker pull node:22-alpine
 docker pull nginx:1.27-alpine
 ```
 
