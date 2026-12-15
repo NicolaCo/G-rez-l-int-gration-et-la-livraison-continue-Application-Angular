@@ -54,9 +54,70 @@ This will create a distributable package containing the compiled code and necess
 
 ### Deploy on nginx
 
-To deploy application on nginx web server with docker you can use nginx config located in the `nginx` folder. This one configure the root application folder in the `/app` folder.
+The `Dockerfile` is a multi-stage build: the application is built inside the image with Node 20, then served by nginx. You can use the nginx config located in the `nginx` folder; it configures the root application folder as `/app`. A `.dockerignore` file keeps `node_modules`, `dist`, caches and `.git` out of the build context.
 
-After building the app copy the `dist/olympic-games-starter` folder to the root application folder in the docker image.
+Build the image (the Angular build is performed during `docker build`, no local build needed):
+
+```bash
+docker build -t olympic-games-starter .
+```
+
+Run it:
+
+```bash
+docker run -p 8080:80 olympic-games-starter
+```
+
+Then open `http://localhost:8080/`.
+
+```bash
+# Build with step-by-step output
+docker build --progress=plain -t olympic-games-starter .
+
+# Full rebuild without cache
+docker build --no-cache --progress=plain -t olympic-games-starter .
+
+# Run in the background, check the response and the logs
+docker run -d --name olympic-games-starter-verify -p 8080:80 olympic-games-starter
+curl -I http://localhost:8080/
+docker logs olympic-games-starter-verify
+
+# Stop and clean up
+docker rm -f olympic-games-starter-verify
+docker rmi olympic-games-starter
+docker builder prune
+```
+
+```bash
+# If a build seems stuck: run only one build at a time (concurrent builds
+# downloading the same base images block each other in BuildKit)
+# Check for any running build
+ps aux | grep '[d]ocker build'
+
+# Pre-pull the base images
+docker pull node:20-alpine
+docker pull nginx:1.27-alpine
+```
+
+### Docker Compose
+
+The `docker-compose.yml` file builds the image and runs the application on port `8080`, with a healthcheck on the nginx server.
+
+```bash
+# Build the image and start the container in the background
+docker compose up -d --build
+
+# Check the container state (should be "healthy")
+docker compose ps
+
+# Follow the nginx logs
+docker compose logs -f app
+
+# Stop the container and remove the network
+docker compose down
+```
+
+Then open `http://localhost:8080/`.
 
 ### Publishing to GitLab Registry
 
