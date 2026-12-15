@@ -1,5 +1,5 @@
 # ---- Build stage: build the Angular application ----
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 WORKDIR /app
 
 # Dependencies first: this layer is reused as long as package*.json does not change

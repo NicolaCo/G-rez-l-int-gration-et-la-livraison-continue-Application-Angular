@@ -1,11 +1,12 @@
 
-import { Component, input, InputSignal } from '@angular/core';
-import { Olympic } from 'src/app/core/models/Olympic';
+import { Component, input, InputSignal, ChangeDetectionStrategy } from '@angular/core';
+import { Olympic } from '../../core/models/Olympic';
 
 @Component({
   selector: 'app-home',
   imports: [],
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent {

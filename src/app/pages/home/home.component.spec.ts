@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HomeComponent } from './home.component';
-import { OlympicService } from 'src/app/core/services/olympic.service';
+import { OlympicService } from '../../core/services/olympic.service';
 import {
   provideHttpClient,
   withInterceptorsFromDi,
+  withXhr
 } from '@angular/common/http';
 
 describe('HomeComponent', () => {
@@ -14,7 +15,7 @@ describe('HomeComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HomeComponent],
-      providers: [OlympicService, provideHttpClient(withInterceptorsFromDi())],
+      providers: [OlympicService, provideHttpClient(withXhr(), withInterceptorsFromDi())],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomeComponent);
