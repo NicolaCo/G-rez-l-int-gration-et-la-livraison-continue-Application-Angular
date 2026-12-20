@@ -16,6 +16,6 @@ jobs:
       runtime: node
       node-version: '22'
       install-command: npm ci
-      test-command: npm test -- --watch=false --browsers=ChromeHeadless
+      test-command: npm test
       report-paths: |
         coverage/
