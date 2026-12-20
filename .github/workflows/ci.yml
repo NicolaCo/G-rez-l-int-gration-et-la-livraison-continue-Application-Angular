@@ -1,0 +1,21 @@
+name: CI_FRONT
+
+on:
+  push:
+    branches:
+      - main
+      - setup
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ci:
+    uses: NicolaCo/G-rez-l-int-gration-et-la-livraison-continue-Application-CI/.github/workflows/ci.yml@setup
+    with:
+      runtime: node
+      node-version: '22'
+      install-command: npm ci
+      test-command: npm test -- --watch=false --browsers=ChromeHeadless
+      report-paths: |
+        coverage/
