@@ -11,6 +11,9 @@ on:
 
 jobs:
   ci:
+    permissions:
+      contents: read
+      packages: write
     uses: NicolaCo/G-rez-l-int-gration-et-la-livraison-continue-Application-CI/.github/workflows/ci.yml@setup
     with:
       runtime: node
@@ -19,3 +22,6 @@ jobs:
       test-command: npm test -- --coverage
       report-paths: |
         coverage/
+      image-name: ghcr.io/nicolaco/olympic-games-app
+    secrets:
+      GHCR_WRITE_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
