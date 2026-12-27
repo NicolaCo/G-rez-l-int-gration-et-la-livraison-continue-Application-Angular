@@ -13,6 +13,8 @@ jobs:
   ci:
     permissions:
       contents: read
+      issues: write
+      pull-requests: write
       packages: write
     uses: NicolaCo/G-rez-l-int-gration-et-la-livraison-continue-Application-CI/.github/workflows/ci.yml@main
     with:
