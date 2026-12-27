@@ -12,7 +12,7 @@ on:
 jobs:
   ci:
     permissions:
-      contents: read
+      contents: write
       issues: write
       pull-requests: write
       packages: write
