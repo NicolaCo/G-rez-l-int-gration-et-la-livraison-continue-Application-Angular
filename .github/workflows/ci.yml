@@ -1,0 +1,29 @@
+name: CI_FRONT
+
+on:
+  push:
+    branches:
+      - main
+      - setup
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ci:
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      packages: write
+    uses: NicolaCo/G-rez-l-int-gration-et-la-livraison-continue-Application-CI/.github/workflows/ci.yml@main
+    with:
+      runtime: node
+      node-version: '22'
+      install-command: npm ci
+      test-command: npm test -- --coverage
+      report-paths: |
+        coverage/
+      image-name: ghcr.io/nicolaco/olympic-games-app
+    secrets:
+      GHCR_WRITE_TOKEN: ${{ secrets.PUBLISH_TOKEN }}

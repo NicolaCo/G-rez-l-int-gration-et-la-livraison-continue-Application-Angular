@@ -40,3 +40,12 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+mise.toml
+/reports
+
+# Migration journal (local, not versioned)
+suivi_migration.md
+
+# Vitest output
+/.vitest/
+test-results/output.xml
