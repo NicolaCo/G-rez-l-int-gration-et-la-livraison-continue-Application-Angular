@@ -48,3 +48,4 @@ suivi_migration.md
 
 # Vitest output
 /.vitest/
+test-results/output.xml
